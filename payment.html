@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment | MUMMY-EJIRO'S STORE</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">MUMMY-EJIRO'S</div>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="payment.html">Payment</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" data-auth-link>Login</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-btn" href="products.html">
+          <i class="fa-solid fa-cart-shopping"></i>
+          Cart
+          <span class="cart-count" id="cartBadge">0</span>
+        </a>
+        <button class="header-btn" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="grid-2">
+        <section class="payment-box">
+          <h3>Secure Payment</h3>
+          <div class="payment-methods">
+            <button type="button" class="method-pill active" data-method="Mastercard"><i class="fa-brands fa-cc-mastercard"></i> Mastercard</button>
+            <button type="button" class="method-pill" data-method="Visa"><i class="fa-brands fa-cc-visa"></i> Visa</button>
+            <button type="button" class="method-pill" data-method="PayPal"><i class="fa-brands fa-paypal"></i> PayPal</button>
+            <button type="button" class="method-pill" data-method="Wallet"><i class="fa-solid fa-wallet"></i> Wallet</button>
+          </div>
+
+          <form class="checkout-form" id="paymentForm">
+            <input type="text" placeholder="Cardholder Name" aria-label="Cardholder Name" />
+            <input type="text" placeholder="Card Number" aria-label="Card Number" />
+            <div class="grid-2">
+              <input type="text" placeholder="Expiry Date" aria-label="Expiry Date" />
+              <input type="text" placeholder="CVV" aria-label="CVV" />
+            </div>
+            <button class="primary-btn" type="submit">Pay Now</button>
+          </form>
+          <div id="paymentStatus" class="status"></div>
+        </section>
+
+        <aside class="panel">
+          <h3>Order Summary</h3>
+          <div id="checkoutSummary"></div>
+        </aside>
+      </div>
+    </main>
+
+    <div class="toast" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

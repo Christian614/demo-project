@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | MUMMY-EJIRO'S STORE</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">MUMMY-EJIRO'S</div>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="payment.html">Payment</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" data-auth-link>Login</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-btn" href="products.html">
+          <i class="fa-solid fa-cart-shopping"></i>
+          Cart
+          <span class="cart-count" id="cartBadge">0</span>
+        </a>
+        <button class="header-btn" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="grid-2">
+        <section class="login-box">
+          <h3>Login / Sign Up</h3>
+          <p class="subtle-copy">Create a quick account or log in with your email and password.</p>
+          <form class="login-form" id="loginForm">
+            <input id="emailInput" type="email" placeholder="Email Address" aria-label="Email Address" required />
+            <input id="passwordInput" type="password" placeholder="Password" aria-label="Password" required />
+            <button class="primary-btn" type="submit">Continue</button>
+          </form>
+          <div id="loginStatus" class="status"></div>
+        </section>
+
+        <aside class="panel">
+          <h3>Account Benefits</h3>
+          <p>Track your orders, save favorites, and enjoy faster checkout with a personalized account.</p>
+          <div class="feature-grid" style="margin-top: 1rem;">
+            <div class="feature-card">
+              <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+              <h3>Fast Checkout</h3>
+              <p>Save your details and complete purchases quicker.</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon"><i class="fa-solid fa-truck"></i></div>
+              <h3>Delivery Updates</h3>
+              <p>Receive alerts when your order is on the way.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <div class="toast" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

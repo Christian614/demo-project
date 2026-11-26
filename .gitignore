@@ -1,0 +1,11 @@
+# Python environments
+.venv/
+__pycache__/
+*.pyc
+
+# Editor folders
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
