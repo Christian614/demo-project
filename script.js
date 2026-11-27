@@ -24,7 +24,7 @@ function renderProducts() {
         </div>
         <h3>${product.name}</h3>
         <div class="meta-row">
-          <a class="shop-btn" href="contact.html">Request</a>
+          <a class="shop-btn" href="contact.html?item=${encodeURIComponent(product.name)}">Request</a>
         </div>
       </div>
     </article>
@@ -81,6 +81,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const whatsappForm = document.getElementById('whatsappForm');
   if (whatsappForm) {
+    const requestedItem = new URLSearchParams(window.location.search).get('item');
+    if (requestedItem) {
+      const contactMessage = document.getElementById('contactMessage');
+      contactMessage.value = `I would like to request: ${requestedItem}\n`;
+    }
+
     whatsappForm.addEventListener('submit', (event) => {
       event.preventDefault();
 
@@ -90,7 +96,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!name || !email || !message) return;
 
-      const text = `Hello Mummy-Ejiro's Store, my name is ${name}.\nEmail: ${email}\n\n${message}`;
+      const requestedItem = new URLSearchParams(window.location.search).get('item');
+      const itemLine = requestedItem ? `Requested item: ${requestedItem}\n\n` : '';
+      const text = `Hello Mummy-Ejiro's Store, my name is ${name}.\nEmail: ${email}\n\n${itemLine}${message}`;
       window.open(`https://wa.me/2348147627022?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     });
   }
