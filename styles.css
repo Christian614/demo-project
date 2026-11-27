@@ -665,6 +665,8 @@ footer {
 
   .menu-toggle {
     display: inline-grid;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     place-items: center;
     width: 44px;
     height: 44px;
@@ -680,6 +682,8 @@ footer {
   .top-nav {
     position: absolute;
     transition: none;
+    visibility: hidden;
+    pointer-events: none;
     top: calc(100% + 0.6rem);
     right: 1rem;
     display: none;
@@ -693,6 +697,8 @@ footer {
 
   .top-nav.is-open {
     display: grid;
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .top-nav a {

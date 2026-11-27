@@ -55,20 +55,46 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenu = document.getElementById('mobileMenu');
 
   if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener('click', () => {
+    menuToggle.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
       const isOpen = mobileMenu.classList.toggle('is-open');
       menuToggle.setAttribute('aria-expanded', String(isOpen));
       menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
       menuToggle.innerHTML = `<i class="fa-solid ${isOpen ? 'fa-xmark' : 'fa-bars'}" aria-hidden="true"></i>`;
     });
 
-    document.addEventListener('click', (event) => {
+    menuToggle.addEventListener('click', (event) => {
+      if (event.detail === 0) {
+        const isOpen = mobileMenu.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        menuToggle.innerHTML = `<i class="fa-solid ${isOpen ? 'fa-xmark' : 'fa-bars'}" aria-hidden="true"></i>`;
+      }
+    });
+
+    document.addEventListener('pointerdown', (event) => {
       if (!event.target.closest('.site-header')) {
         mobileMenu.classList.remove('is-open');
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.setAttribute('aria-label', 'Open navigation menu');
         menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
       }
+    });
+  }
+
+  const whatsappForm = document.getElementById('whatsappForm');
+  if (whatsappForm) {
+    whatsappForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+
+      if (!name || !email || !message) return;
+
+      const text = `Hello Mummy-Ejiro's Store, my name is ${name}.\nEmail: ${email}\n\n${message}`;
+      window.open(`https://wa.me/2348147627022?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     });
   }
 });

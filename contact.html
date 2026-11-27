@@ -51,11 +51,11 @@
       <div class="grid-2" style="margin-top: 2rem;">
         <section class="panel">
           <h3>Send a message</h3>
-          <form class="checkout-form">
-            <input type="text" placeholder="Your Name" aria-label="Your Name" />
-            <input type="email" placeholder="Email Address" aria-label="Email Address" />
-            <textarea rows="5" placeholder="Tell us which item you want and how to reach you."></textarea>
-            <a class="primary-btn" href="https://wa.me/2348147627022" target="_blank" rel="noreferrer">Send WhatsApp Request</a>
+          <form class="checkout-form" id="whatsappForm">
+            <input id="contactName" type="text" placeholder="Your Name" aria-label="Your Name" required />
+            <input id="contactEmail" type="email" placeholder="Email Address" aria-label="Email Address" required />
+            <textarea id="contactMessage" rows="5" placeholder="Tell us which item you want and how to reach you." required></textarea>
+            <button class="primary-btn" type="submit">Send WhatsApp Request</button>
           </form>
         </section>
 
