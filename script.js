@@ -55,29 +55,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenu = document.getElementById('mobileMenu');
 
   if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener('pointerdown', (event) => {
-      event.preventDefault();
-      const isOpen = mobileMenu.classList.toggle('is-open');
+    function closeMenu() {
+      mobileMenu.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation menu');
+      menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    }
+
+    menuToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isOpen = !mobileMenu.classList.contains('is-open');
+      mobileMenu.classList.toggle('is-open', isOpen);
       menuToggle.setAttribute('aria-expanded', String(isOpen));
       menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
       menuToggle.innerHTML = `<i class="fa-solid ${isOpen ? 'fa-xmark' : 'fa-bars'}" aria-hidden="true"></i>`;
     });
 
-    menuToggle.addEventListener('click', (event) => {
-      if (event.detail === 0) {
-        const isOpen = mobileMenu.classList.toggle('is-open');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-        menuToggle.innerHTML = `<i class="fa-solid ${isOpen ? 'fa-xmark' : 'fa-bars'}" aria-hidden="true"></i>`;
-      }
-    });
-
-    document.addEventListener('pointerdown', (event) => {
-      if (!event.target.closest('.site-header')) {
-        mobileMenu.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation menu');
-        menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    document.addEventListener('click', (event) => {
+      const header = document.querySelector('.site-header');
+      if (header && !event.composedPath().includes(header)) {
+        closeMenu();
       }
     });
   }
