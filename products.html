@@ -10,21 +10,21 @@
   <body>
     <header class="site-header">
       <div class="brand">MUMMY-EJIRO'S</div>
-      <nav class="top-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="products.html">Products</a>
-        <a href="contact.html">Contact</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav class="top-nav" id="mobileMenu" aria-label="Main navigation">
+        <a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+        <a href="products.html"><i class="fa-solid fa-store" aria-hidden="true"></i><span>Products</span></a>
+        <a href="contact.html"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>Contact</span></a>
       </nav>
-      <div class="header-actions">
-        <a class="header-btn" href="contact.html">
-          <i class="fa-solid fa-phone"></i>
-          Contact
-        </a>
-      </div>
     </header>
 
     <main class="page-shell">
-      <h1 class="section-title">Featured products</h1>
+      <div class="section-header-row">
+        <h1 class="section-title">Featured products</h1>
+        <a class="btn" href="contact.html">Request Item</a>
+      </div>
       <section class="catalog">
         <div class="product-grid" id="productGrid"></div>
       </section>

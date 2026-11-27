@@ -1,22 +1,48 @@
 const PRODUCT_LIST = [
-  { id: 'drinks-mixed', name: 'Drinks', images: ['drink.jpg','drink (2).jpg','drink3.jpg','drink 4.jpg','drink 5.jpg','drink 6.jpg'], category: 'Drinks' },
-  { id: 'bags', name: 'Bags Collection', images: ['bag 1.jpg','bag7.jpg','bag 9.jpg','bag 10.jpg'], category: 'Bags' },
-  { id: 'toys', name: 'Toys Collection', images: ['toy11.jpg','toy 11.png','toy2.jpg','toy 3.jpg','toy4.jpg','toy 5.jpg'], category: 'Toys' },
-  { id: 'curtains', name: 'Bedsheet & Curtain Collection', images: ['bedsheet.jpg','bedsheet1.jpg','bedsheet2.jpg','curtain1.jpg','curtain13.jpg'], category: 'Bedsheet & Curtain' }
+  { id: 'pic', name: 'Mixed Soft Drink Display', price: 8500, image: 'pic.jpg', category: 'Beverage' },
+  { id: 'pic1', name: 'American Cola 6-Pack', price: 4800, image: 'pic1.jpg', category: 'Beverage' },
+  { id: 'pic2', name: 'Pepsi Cola 6-Pack', price: 4800, image: 'pic2.jpg', category: 'Beverage' },
+  { id: 'pic3', name: 'Coca-Cola Original 6-Pack', price: 5200, image: 'pic3.jpg', category: 'Beverage' },
+  { id: 'pic4', name: 'Fruit Soda Combo', price: 4900, image: 'pic4.jpg', category: 'Beverage' },
+  { id: 'pic5', name: 'Blue Water Bottle Bundle', price: 6500, image: 'pic5.jpg', category: 'Beverage' },
+  { id: 'pic6', name: 'Lemonade Family Pack', price: 7200, image: 'pic6.jpg', category: 'Beverage' },
+  { id: 'pic7', name: 'Floral Tote Handbag', price: 6700, image: 'pic7.jpg', category: 'Fashion' },
+  { id: 'pic8', name: 'Brown Stripe Curtain Fabric', price: 5900, image: 'pic8.jpg', category: 'Home' },
+  { id: 'pic8a', name: 'Pink Unicorn Backpack', price: 6100, image: 'pic8a.png', category: 'Accessories' },
+  { id: 'pic9', name: 'Sweet Unicorn Backpack', price: 7000, image: 'pic9.jpg', category: 'Accessories' },
+  { id: 'pic10', name: 'Red Bird School Backpack', price: 7600, image: 'pic10.jpg', category: 'Accessories' },
+  { id: 'pic11', name: 'Minnie Mouse Pink Phone', price: 5700, image: 'pic11.jpg', category: 'Toys' },
+  { id: 'pic11a', name: 'Minnie Mouse Purple Phone', price: 6200, image: 'pic11a.png', category: 'Toys' },
+  { id: 'pic12', name: 'Kids Learning Number Phone', price: 7800, image: 'pic12.png', category: 'Toys' },
+  { id: 'pic13', name: 'Printed Curtain Panel', price: 6900, image: 'pic13.jpg', category: 'Home' },
+  { id: 'original', name: 'Rainbow Unicorn Backpack', price: 7200, image: 'original.png', category: 'Accessories' },
+  { id: 'img084028', name: 'Rose Print Curtain Set', price: 5300, image: 'IMG_20250920_084028.jpg', category: 'Home' },
+  { id: 'img084158', name: 'Pink Floral Curtain', price: 5400, image: 'IMG_20250920_084158.jpg', category: 'Home' },
+  { id: 'img084312', name: 'Golden Panel Curtain', price: 5600, image: 'IMG_20250920_084312.jpg', category: 'Home' },
+  { id: 'img091718', name: 'Luxury Floral Curtain', price: 5800, image: 'IMG_20250920_091718.jpg', category: 'Home' },
+  { id: 'img091744', name: 'Silk Pink Curtain Fabric', price: 6000, image: 'IMG_20250920_091744.jpg', category: 'Home' },
+  { id: 'img091826', name: 'Purple Curtain Panel', price: 6200, image: 'IMG_20250920_091826.jpg', category: 'Home' },
+  { id: 'img091831', name: 'Linen Fabric Roll', price: 6400, image: 'IMG_20250920_091831.jpg', category: 'Home' },
+  { id: 'img091928', name: 'Vintage Curtain Panel', price: 6600, image: 'IMG_20250920_091928.jpg', category: 'Home' },
+  { id: 'img091930', name: 'Garden Print Curtain', price: 6800, image: 'IMG_20250920_091930.jpg', category: 'Home' }
 ];
+
+function formatCurrency(value) {
+  return new Intl.NumberFormat('en-NG', {
+    style: 'currency',
+    currency: 'NGN',
+    maximumFractionDigits: 0
+  }).format(value);
+}
 
 function renderProducts() {
   const grid = document.getElementById('productGrid');
   if (!grid) return;
 
   grid.innerHTML = PRODUCT_LIST.map((product) => `
-    <article class="product-card" data-images='${JSON.stringify(product.images)}'>
+    <article class="product-card">
       <div class="product-image-wrap">
-        <img class="product-slide-image" src="${product.images[0]}" alt="${product.name}" />
-        ${product.images.length > 1 ? `
-          <button class="product-prev" type="button" aria-label="Previous picture"><i class="fa-solid fa-arrow-left"></i></button>
-          <button class="product-next" type="button" aria-label="Next picture"><i class="fa-solid fa-arrow-right"></i></button>
-        ` : ''}
+        <img src="${product.image}" alt="${product.name}" />
       </div>
       <div class="product-info">
         <div class="product-topline">
@@ -24,89 +50,35 @@ function renderProducts() {
         </div>
         <h3>${product.name}</h3>
         <div class="meta-row">
+          <span class="price">${formatCurrency(product.price)}</span>
           <a class="shop-btn" href="contact.html">Request</a>
         </div>
       </div>
     </article>
   `).join('');
-
-  PRODUCT_LIST.forEach((product) => {
-    product.images.forEach((image) => {
-      const preload = new Image();
-      preload.src = image;
-    });
-  });
-
-  document.querySelectorAll('.product-card').forEach((card) => {
-    const images = JSON.parse(card.dataset.images);
-    if (images.length < 2) return;
-
-    const image = card.querySelector('.product-slide-image');
-    let current = 0;
-
-    function changeProductImage(direction) {
-      current = (current + direction + images.length) % images.length;
-      image.classList.remove('product-image-visible');
-      requestAnimationFrame(() => {
-        image.src = images[current];
-        image.classList.add('product-image-visible');
-      });
-    }
-
-    card.querySelector('.product-prev')?.addEventListener('click', () => changeProductImage(-1));
-    card.querySelector('.product-next')?.addEventListener('click', () => changeProductImage(1));
-    setInterval(() => changeProductImage(1), 3000);
-  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   renderProducts();
 
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mobileMenu = document.getElementById('mobileMenu');
 
-  const images = [
-    'hero 1.jpg',
-    'hero 2.jpg',
-    'hero 3.jpg',
-    'hero 4.jpg'
-  ];
-  const slides = Array.from(hero.querySelectorAll('.hero-slide'));
-  const nextButton = hero.querySelector('.hero-next');
-  const previousButton = hero.querySelector('.hero-prev');
-  let current = 0;
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      menuToggle.innerHTML = `<i class="fa-solid ${isOpen ? 'fa-xmark' : 'fa-bars'}" aria-hidden="true"></i>`;
+    });
 
-  images.forEach((image) => {
-    const preload = new Image();
-    preload.src = image;
-  });
-
-  slides[0].style.backgroundImage = `url('${images[0]}')`;
-
-  function showImage(direction) {
-    const incomingIndex = (current + direction + images.length) % images.length;
-    const outgoing = slides.find((slide) => slide.classList.contains('hero-slide--active'));
-    const incoming = slides.find((slide) => slide !== outgoing);
-
-    incoming.style.backgroundImage = `url('${images[incomingIndex]}')`;
-    incoming.classList.add('hero-slide--active');
-    outgoing.classList.remove('hero-slide--active');
-    current = incomingIndex;
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.site-header')) {
+        mobileMenu.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+      }
+    });
   }
-
-  nextButton?.addEventListener('click', () => showImage(1));
-  previousButton?.addEventListener('click', () => showImage(-1));
-
-  const desktop = window.matchMedia('(min-width: 981px)');
-  let rotationTimer;
-
-  function startRotation() {
-    clearInterval(rotationTimer);
-    if (!desktop.matches) {
-      rotationTimer = setInterval(() => showImage(1), 3000);
-    }
-  }
-
-  startRotation();
-  desktop.addEventListener('change', startRotation);
 });
