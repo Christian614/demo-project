@@ -14,8 +14,8 @@ function renderProducts() {
       <div class="product-image-wrap">
         <img class="product-slide-image" src="${product.images[0]}" alt="${product.name}" />
         ${product.images.length > 1 ? `
-          <button class="product-prev" type="button" aria-label="Previous picture"><i class="fa-solid fa-arrow-left"></i></button>
-          <button class="product-next" type="button" aria-label="Next picture"><i class="fa-solid fa-arrow-right"></i></button>
+          <button class="product-prev" type="button" aria-label="Previous picture"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="product-next" type="button" aria-label="Next picture"><i class="fa-solid fa-chevron-right"></i></button>
         ` : ''}
       </div>
       <div class="product-info">

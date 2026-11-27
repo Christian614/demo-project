@@ -342,15 +342,19 @@ input {
   position: absolute;
   top: 50%;
   z-index: 2;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   transform: translateY(-50%);
-  border: 0;
-  background: transparent;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: rgba(11, 30, 122, 0.88);
+  box-shadow: 0 6px 16px rgba(11, 30, 122, 0.28);
   color: var(--white);
-  font-size: 1.35rem;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  font-size: 0.9rem;
   cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
 .product-prev {
@@ -365,7 +369,10 @@ input {
 .product-next:hover,
 .product-prev:focus-visible,
 .product-next:focus-visible {
-  color: var(--gold);
+  background: var(--gold);
+  color: var(--navy-dark);
+  border-color: var(--gold);
+  transform: translateY(-50%) scale(1.06);
 }
 
 .product-card img {
